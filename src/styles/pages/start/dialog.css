@@ -1,0 +1,161 @@
+.start-dialog {
+  --ink: #282828;
+  --ink-sub: #6b737a;
+  --dark: #2a2f35;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+.start-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 8, 39, 0.6);
+}
+.start-dialog-safe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--design-w);
+  height: var(--design-h);
+  transform: translate(-50%, -50%) scale(var(--scale));
+  pointer-events: none;
+}
+
+.start-dialog-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 980px;
+  transform: translate(-50%, -50%);
+  background: rgba(232, 236, 240, 0.96);
+  pointer-events: auto;
+  animation: start-dialog-open 0.22s ease-out both;
+}
+.start-dialog-box.is-wide {
+  width: 1240px;
+}
+@keyframes start-dialog-open {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 24px));
+  }
+}
+.start-dialog-box * {
+  color: var(--ink);
+}
+
+.start-dialog-head {
+  display: flex;
+  align-items: center;
+  height: 76px;
+  padding: 0 36px;
+  background: var(--dark);
+}
+.start-dialog-head h2 {
+  font-size: 26px;
+  letter-spacing: 0.12em;
+}
+.start-dialog-box .start-dialog-head h2 {
+  color: #fff;
+}
+.start-dialog-box .start-dialog-meta {
+  margin-left: auto;
+  font-size: 19px;
+  color: #9aa3ab;
+}
+
+.start-dialog-main {
+  padding: 36px 44px 0;
+}
+.start-dialog-foot {
+  display: flex;
+  justify-content: center;
+  padding: 32px 44px 44px;
+}
+.start-dialog-close {
+  min-width: 240px;
+  height: 64px;
+  padding: 0 40px;
+  font: inherit;
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  background: #c3d0dd;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.12s ease-out;
+}
+@media (hover: hover) {
+  .start-dialog-close:hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* クレジット */
+.start-credit {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.start-credit h3 {
+  padding-bottom: 10px;
+  font-size: 19px;
+  border-bottom: 1px solid var(--ink);
+}
+.start-dialog-box .start-credit h3 {
+  color: var(--ink-sub);
+}
+.start-credit ul {
+  list-style: none;
+}
+.start-credit li {
+  padding: 12px 0;
+  font-size: 22px;
+  border-bottom: 1px solid rgba(40, 40, 40, 0.12);
+}
+
+/* 利用規約 */
+.start-terms {
+  max-height: 640px;
+  margin-right: -20px;
+  padding-right: 32px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2a2f35 transparent;
+}
+.start-terms-line {
+  font-size: 21px;
+  line-height: 1.8;
+}
+.start-terms > .start-terms-line {
+  font-size: 22px;
+}
+.start-terms-line.is-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+}
+.start-dialog-box .start-terms-num {
+  font-family: 'CaviarDreams', sans-serif;
+  font-weight: 600;
+  color: var(--ink-sub);
+}
+.start-terms-article {
+  margin-top: 36px;
+}
+.start-terms-article-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+.start-terms-article-no {
+  padding: 2px 16px;
+  font-size: 18px;
+  background: var(--dark);
+}
+.start-dialog-box .start-terms-article-no {
+  color: #fff;
+}
+.start-terms-article-head h3 {
+  font-size: 25px;
+}

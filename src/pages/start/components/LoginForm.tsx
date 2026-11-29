@@ -8,6 +8,7 @@ import {
   PASSWORD_MIN,
 } from '../../../features/auth/auth'
 import { fill, useTranslations } from '../../../i18n'
+import StartDrawer from './StartDrawer'
 
 type Mode = 'login' | 'register'
 
@@ -24,8 +25,7 @@ export default function LoginForm({ onDone, onClose }: LoginFormProps) {
     name: 'name',
     nameOrCode: 'nameOrCode',
     password: 'password',
-    toRegister: 'toRegister',
-    toLogin: 'toLogin',
+    lengthHint: 'lengthHint',
     errorNameLength: 'errorNameLength',
     errorPasswordLength: 'errorPasswordLength',
     errorNameTaken: 'errorNameTaken',
@@ -75,12 +75,32 @@ export default function LoginForm({ onDone, onClose }: LoginFormProps) {
     }
   }
 
-  // 他のmodalと同じく、外側をクリックしたら閉じる
+  const switchMode = (next: Mode) => {
+    setMode(next)
+    setErrorCode(null)
+  }
+
   return (
-    <div className="start-actions-overlay fade-in" onClick={onClose}>
-      <form className="start-login" onSubmit={submit} onClick={(e) => e.stopPropagation()}>
+    <StartDrawer title={mode === 'login' ? t.login : t.register} onClose={onClose}>
+      <form className="start-login" onSubmit={submit}>
+        <div className="start-login-modes">
+          {(['login', 'register'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              className={m === mode ? 'is-active' : ''}
+              onClick={() => switchMode(m)}
+            >
+              {m === 'login' ? t.login : t.register}
+            </button>
+          ))}
+        </div>
+
         <label className="start-login-field">
-          <span>{mode === 'login' ? t.nameOrCode : t.name}</span>
+          <span className="start-login-label">
+            <span>{mode === 'login' ? t.nameOrCode : t.name}</span>
+            {mode === 'register' && <span>{fill(t.lengthHint, NAME_MIN, NAME_MAX)}</span>}
+          </span>
           <input
             type="text"
             value={name}
@@ -93,7 +113,10 @@ export default function LoginForm({ onDone, onClose }: LoginFormProps) {
         </label>
 
         <label className="start-login-field">
-          <span>{t.password}</span>
+          <span className="start-login-label">
+            <span>{t.password}</span>
+            {mode === 'register' && <span>{fill(t.lengthHint, PASSWORD_MIN, PASSWORD_MAX)}</span>}
+          </span>
           <input
             type="password"
             value={password}
@@ -105,23 +128,17 @@ export default function LoginForm({ onDone, onClose }: LoginFormProps) {
           />
         </label>
 
-        {errorCode !== null && <p className="start-login-error">{errorText(errorCode)}</p>}
+        {errorCode !== null && (
+          <p className="start-login-error">
+            <i />
+            {errorText(errorCode)}
+          </p>
+        )}
 
         <button type="submit" className="start-login-submit" disabled={pending}>
           {mode === 'login' ? t.login : t.register}
         </button>
-
-        <button
-          type="button"
-          className="start-login-switch"
-          onClick={() => {
-            setMode(mode === 'login' ? 'register' : 'login')
-            setErrorCode(null)
-          }}
-        >
-          {mode === 'login' ? t.toRegister : t.toLogin}
-        </button>
       </form>
-    </div>
+    </StartDrawer>
   )
 }

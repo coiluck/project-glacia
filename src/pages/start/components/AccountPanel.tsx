@@ -3,6 +3,7 @@ import { logout } from '../../../api/actions/auth'
 import { useTranslations } from '../../../i18n'
 import ViewportLayer from '../../../layouts/ViewportLayer'
 import { useAccountStore } from '../../../stores/accountStore'
+import StartDrawer from './StartDrawer'
 
 interface AccountPanelProps {
   onClose: () => void
@@ -18,7 +19,6 @@ export default function AccountPanel({ onClose, onLoggedOut }: AccountPanelProps
     transferNote: 'transferNote',
     logout: 'logout',
   })
-  const c = useTranslations('common', { close: 'close' })
 
   const id = useAccountStore((s) => s.id)
   const username = useAccountStore((s) => s.username)
@@ -31,33 +31,26 @@ export default function AccountPanel({ onClose, onLoggedOut }: AccountPanelProps
     onLoggedOut()
   }
 
-  // セーフエリア内だと scale が二重に掛かってサイズが狂うため、
-  // 規約・クレジットのmodalと同じくビューポート層へ出す
   return (
     <ViewportLayer>
-      <div className="start-actions-overlay fade-in" onClick={onClose}>
-        <div className="start-actions-modal fade-in" onClick={(e) => e.stopPropagation()}>
-          <h2 className="start-actions-title">{t.manageAccount}</h2>
-
-          <dl className="start-account-rows">
+      <StartDrawer title={t.manageAccount} onClose={onClose}>
+        <dl className="start-account-rows">
+          <div>
             <dt>{t.name}</dt>
             <dd>{username ?? '---'}</dd>
-            <dt>{t.transferCode}</dt>
-            <dd>{id ?? '---'}</dd>
-          </dl>
-
-          <p className="start-account-note">{t.transferNote}</p>
-
-          <div className="start-account-buttons">
-            <button type="button" className="start-actions-close" onClick={handleLogout} disabled={pending}>
-              {t.logout}
-            </button>
-            <button type="button" className="start-actions-close" onClick={onClose}>
-              {c.close}
-            </button>
           </div>
-        </div>
-      </div>
+          <div>
+            <dt>{t.transferCode}</dt>
+            <dd className="start-account-code">{id ?? '---'}</dd>
+          </div>
+        </dl>
+
+        <p className="start-account-note">{t.transferNote}</p>
+
+        <button type="button" className="start-account-logout" onClick={handleLogout} disabled={pending}>
+          {t.logout}
+        </button>
+      </StartDrawer>
     </ViewportLayer>
   )
 }
