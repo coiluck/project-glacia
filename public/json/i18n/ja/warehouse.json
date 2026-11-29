@@ -6,7 +6,7 @@
   "sources": "入手先",
   "sourcesNote": "塗りは確定、枠は確率",
   "noDrop": "ドロップしない",
-  "noDropRecipe": "ドロップしない。精錬所で合成する",
+  "noDropRecipe": "ドロップしない。素材から合成する",
   "chapter": "{0}章",
   "lockedChapter": "{0}章で{1}か所",
   "lockedSep": "、",
@@ -14,5 +14,6 @@
   "recipe": "合成",
   "usage": "使い道",
   "limitBreak": "上限解放",
-  "skillLevel": "{0} Lv{1}"
+  "skillLevel": "{0} Lv{1}",
+  "craft": "合成する"
 }

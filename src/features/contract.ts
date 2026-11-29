@@ -169,4 +169,9 @@ export type BasePayload =
   | { kind: 'output'; pos: Axial; output: string } // 作る物を変える
   | { kind: 'place'; characterId: string; pos: Axial | null } // null で外す
   | { kind: 'upgradeTower' }
-  | { kind: 'refine'; itemId: string; count: number } // 精錬所で合成する
+
+// POST /craft のリクエスト。recipe を持つアイテムを count 個合成する
+export interface CraftPayload {
+  itemId: string
+  count: number
+}

@@ -25,7 +25,7 @@ import { claimLoginBonus } from '../../src/features/daily/loginBonus'
 import { claimDaily, trade } from '../../src/features/exchange/exchange'
 import { lineupFor } from '../../src/features/exchange/lineup'
 import { dayIndex } from '../../src/features/daily/day'
-import { refine } from '../../src/features/base/refine'
+import { craftItem } from '../../src/features/inventory/craft'
 import { analyzeBase } from '../../src/features/base/board'
 import { buildBase, collectBase, placeMember, setBaseOutput, upgradeBase, upgradeTower, memberLimit } from '../../src/features/base/base'
 import { axialKey, distance, type Axial } from '../../src/features/battle/hex'
@@ -159,7 +159,7 @@ function craftTo(me: MeResponse, itemId: string, n: number): MeResponse | undefi
     next = craftTo(next, c.itemId, c.count * make)
     if (!next) return undefined
   }
-  return refine(next, itemId, make)
+  return craftItem(next, { itemId, count: make })
 }
 
 function craftAll(me: MeResponse, costs: MaterialCost[]): MeResponse | undefined {

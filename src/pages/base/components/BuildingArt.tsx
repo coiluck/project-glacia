@@ -1,7 +1,7 @@
 import type { JSX } from 'react'
 import { ART_TOP, boxDims, EMBLEMS, faceQuad, lerp, onLeft, onRight, onTop, pts, ring, SQUASH } from './art'
 import type { ArtKind, BoxDims, Point } from './art'
-import { Band, Beam, Box, Cylinder, Dome, Frustum, Gable, HexPrism, Line, Shard } from './shapes'
+import { Band, Beam, Box, Cylinder, Frustum, Gable, HexPrism, Line, Shard } from './shapes'
 
 // 建物の土台
 const Foundation = () => <HexPrism r={50} h={7} y={0} />
@@ -66,28 +66,6 @@ function Tower() {
         <ellipse className="art-fire" cx={0} cy={-130} rx={9} ry={9 * SQUASH} />
         <Smoke x={0} y={-136} big />
         <Sparks x={0} y={-134} />
-      </g>
-    </>
-  )
-}
-
-// 精錬所。れんがの窯と煙突
-function Refinery() {
-  return (
-    <>
-      <g className="art-body">
-        <Foundation />
-        <Box b={boxDims(8, 60, 18, -16)} />
-        <Box b={boxDims(10, 5, 18, -74)} />
-        <Smoke x={18} y={-84} />
-        <Cylinder r={28} h={14} y={-7} />
-        <Dome r={28} hd={30} y={-21} />
-        <path className="art-fire" d="M-11,12 V-2 Q-11,-13 0,-13 Q11,-13 11,-2 V12 Q0,15 -11,12Z" />
-        <path className="art-rim" d="M-13,13 V-2 Q-13,-15 0,-15 Q13,-15 13,-2 V13" />
-        {/* 延べ棒 */}
-        <Box b={boxDims(8, 4, -33, 10)} />
-        <Box b={boxDims(8, 4, -27, 15)} />
-        <Box b={boxDims(8, 4, -30, 10)} />
       </g>
     </>
   )
@@ -243,7 +221,6 @@ function Storage() {
 
 const ARTS: Record<ArtKind, () => JSX.Element> = {
   tower: Tower,
-  refinery: Refinery,
   mine: Mine,
   library: Library,
   storage: Storage,

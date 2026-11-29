@@ -8,22 +8,20 @@ export type BaseTileKind =
   | 'ice'       // 普通の氷原
   | 'resource'  // 資源のあるマス。採掘場はここにだけ置ける
   | 'blocked'   // 岩山や氷の割れ目。何も置けない
-  | 'tower'     // 暖房塔
-  | 'refinery'; // 精錬所
+  | 'tower';    // 暖房塔
 
 const TILE_CHARS: Record<string, BaseTileKind> = {
   '.': 'ice',
   o: 'resource',
   x: 'blocked',
   T: 'tower',
-  R: 'refinery',
 };
 
 const MAP = [
   '    . . o . x x . o',
   '   . x . . o . . o .',
   '  . o . . . . o . . x',
-  ' x . . x . T R . o . x',
+  ' x . . x . T . . o . x',
   '  . . . o . . . x . .',
   '   . o . . x . . . .',
   '    x . . . o . . .',
@@ -50,4 +48,3 @@ function posOf(kind: BaseTileKind): Axial {
 }
 
 export const TOWER_POS: Axial = posOf('tower');
-export const REFINERY_POS: Axial = posOf('refinery');

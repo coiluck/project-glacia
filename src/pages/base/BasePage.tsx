@@ -38,7 +38,6 @@ const BASE_TRANSLATION_MAPPING = Object.fromEntries(
   [
     'heat',
     'tower',
-    'refinery',
     'pipe',
     'mine',
     'library',
@@ -51,7 +50,6 @@ const BASE_TRANSLATION_MAPPING = Object.fromEntries(
     'noProducer',
     'collect',
     'collected',
-    'refined',
     'reasonCurrency',
     'reasonNotConnected',
     'mineOnly',
@@ -94,12 +92,6 @@ const BASE_TRANSLATION_MAPPING = Object.fromEntries(
     'ownedLabel',
     'prev',
     'next',
-    'refineAll',
-    'refineM2',
-    'refineM3',
-    'refineBook',
-    'refineDo',
-    'quantity',
     'condFor',
     'progressCount',
     'achieved',
@@ -145,7 +137,7 @@ export default function BasePage() {
   const [guideSteps] = useState(() =>
     useTutorialStore.getState().completedSteps.includes('base') ? null : baseGuide,
   )
-  const guide = useBaseGuide(guideSteps, { selectedKey, membersOpen, members: base.base_members })
+  const guide = useBaseGuide(guideSteps, { membersOpen, members: base.base_members })
 
   const characters = useMemo(() => Object.values(owned), [owned])
   const analysis = useMemo(() => analyzeBase(base, characters), [base, characters])
@@ -164,11 +156,11 @@ export default function BasePage() {
     const before = useInventoryStore.getState().items
     try {
       await operateBase(payload)
-      if (payload.kind === 'collect' || payload.kind === 'refine') {
+      if (payload.kind === 'collect') {
         const gains = Object.entries(useInventoryStore.getState().items)
           .filter(([id, n]) => n > (before[id] ?? 0))
           .map(([itemId, n]) => ({ itemId, count: n - (before[itemId] ?? 0) }))
-        setToast({ id: Date.now(), label: payload.kind === 'collect' ? t.collected : t.refined, gains })
+        setToast({ id: Date.now(), label: t.collected, gains })
       }
     } catch (e) {
       console.error(e)
@@ -299,7 +291,7 @@ export default function BasePage() {
         <CollectButton view={view} stocks={stocks} onCollect={() => run({ kind: 'collect' })} />
 
         {/* マスを選んだときだけ右から出る */}
-        <aside ref={sideRef} className="base-side" data-guide="tile-panel">
+        <aside ref={sideRef} className="base-side">
           {panelKey && (
             <TilePanel
               key={panelKey}

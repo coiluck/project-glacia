@@ -17,7 +17,6 @@ interface GuideProps {
   // tap: 説明（どこかをタップで次へ）/ action: 操作を待つ / wait: 何かが起きるのを待つ
   kind: 'tap' | 'action' | 'wait'
   delay?: number // 出すまでの待ち時間（ms）
-  left?: boolean // 吹き出しを左上に出す。右上の物を指すとき
   text: string // 翻訳済みの台詞
   speakerId?: string // CharacterMaster.id
   speakerName: string
@@ -34,7 +33,6 @@ export default function Guide({
   total,
   kind,
   delay,
-  left,
   text,
   speakerId,
   speakerName,
@@ -253,7 +251,7 @@ export default function Guide({
         <div className="guide-safe">
           <div
             key={index}
-            className={`guide-box-wrap is-${kind}${left ? ' is-left' : ''}${shown ? (leaving ? ' is-out' : ' is-in') : ''}`}
+            className={`guide-box-wrap is-${kind}${shown ? (leaving ? ' is-out' : ' is-in') : ''}`}
             onAnimationEnd={(e) => {
               if (e.animationName === 'guide-box-out') onNext()
             }}

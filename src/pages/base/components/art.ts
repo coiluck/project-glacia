@@ -42,12 +42,11 @@ export const onTop = (b: BoxDims, s: number, t: number, lift = 0): Point => [
 ]
 
 // 盤面に立つ物。配管は PipeArt が描く
-export type ArtKind = Exclude<BaseBuildingKind, 'pipe'> | 'tower' | 'refinery'
+export type ArtKind = Exclude<BaseBuildingKind, 'pipe'> | 'tower'
 
 // 絵の一番上の高さ。印や貯まった数の札はこの上に出す
 export const ART_TOP: Record<ArtKind, number> = {
   tower: -150,
-  refinery: -92,
   mine: -102,
   library: -84,
   storage: -58,
@@ -59,5 +58,4 @@ export const EMBLEMS: Record<ArtKind, string> = {
   mine: 'M5 19 14 10 M7 5c4-2 9-1 12 2-3-1-7-.5-9 1.5 M13 9l2 2',
   library: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4Z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6Z',
   storage: 'M4 8 12 4l8 4v8l-8 4-8-4Z M4 8l8 4 8-4 M12 12v8',
-  refinery: 'M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7 15h10',
 }

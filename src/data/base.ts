@@ -1,4 +1,4 @@
-// 盤面に置ける建物。暖房塔と精錬所は地形側に固定で持つ（data/baseTerrain.ts）
+// 盤面に置ける建物。暖房塔は地形側に固定で持つ（data/baseTerrain.ts）
 export type BaseBuildingKind = 'pipe' | 'mine' | 'library' | 'storage';
 
 export interface BaseBuildingDef {

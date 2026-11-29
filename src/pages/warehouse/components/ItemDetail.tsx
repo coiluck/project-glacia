@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { craftItem } from '../../../api/actions/craft'
 import { paths } from '../../../router/paths'
 import { items, type ItemDef, type ItemKind } from '../../../data/items'
 import { characterMasters } from '../../../data/characters'
@@ -44,6 +46,7 @@ const WAREHOUSE_TRANSLATION_MAPPING = {
   usage: 'usage',
   limitBreak: 'limitBreak',
   skillLevel: 'skillLevel',
+  craft: 'craft',
 }
 
 const faceUrl = (id: string) => `${import.meta.env.BASE_URL}images/character/face/${id}.avif`
@@ -61,8 +64,29 @@ export default function ItemDetail({ item, owned, onSelect }: Props) {
   const maxChapter = useProgressStore((s) => s.chapter)
   const setCurrentChapter = useProgressStore((s) => s.setCurrentChapter)
   const characters = useCharacterStore((s) => s.owned)
+  // 合成する個数。品を選び直したら1に戻す
+  const [craft, setCraft] = useState({ itemId: item.id, qty: 1 })
+  const [pending, setPending] = useState(false) // 応答待ち
 
   const count = owned[item.id] ?? 0
+  const have = (id: string) => owned[id] ?? 0
+
+  // 今の素材で作れる数
+  const max = item.recipe ? Math.min(...item.recipe.map((c) => Math.floor(have(c.itemId) / c.count))) : 0
+  const qty = Math.min(craft.itemId === item.id ? craft.qty : 1, Math.max(1, max))
+  const setQty = (n: number) => setCraft({ itemId: item.id, qty: n })
+
+  const runCraft = async () => {
+    if (pending) return
+    setPending(true)
+    try {
+      await craftItem({ itemId: item.id, count: qty })
+    } catch (e) {
+      console.error(e)
+    } finally {
+      setPending(false)
+    }
+  }
 
   const byChapter = new Map<number, DropSource[]>()
   for (const s of dropSources[item.id] ?? []) {
@@ -137,13 +161,13 @@ export default function ItemDetail({ item, owned, onSelect }: Props) {
             <ul className="warehouse-lines">
               {item.recipe.map((cost) => {
                 const material = items[cost.itemId]
-                const have = owned[cost.itemId] ?? 0
+                const need = cost.count * qty
                 return (
-                  <li key={cost.itemId} className={`warehouse-line${have < cost.count ? ' is-short' : ''}`}>
+                  <li key={cost.itemId} className={`warehouse-line${have(cost.itemId) < need ? ' is-short' : ''}`}>
                     <HexIcon item={material} />
                     <span className="warehouse-line-name">{tItem[material.nameKey]}</span>
                     <span className="warehouse-line-value">
-                      {have} <small>/ {cost.count}</small>
+                      {have(cost.itemId)} <small>/ {need}</small>
                     </span>
                   </li>
                 )
@@ -189,6 +213,28 @@ export default function ItemDetail({ item, owned, onSelect }: Props) {
           </div>
         )}
       </div>
+
+      {item.recipe && (
+        <div className="warehouse-craft">
+          {max > 0 && (
+            <div className="warehouse-craft-qty">
+              <button type="button" aria-label="-1" disabled={qty <= 1} onClick={() => setQty(qty - 1)}>
+                −
+              </button>
+              <b>
+                {qty}
+                <small>/ {max}</small>
+              </b>
+              <button type="button" aria-label="+1" disabled={qty >= max} onClick={() => setQty(qty + 1)}>
+                ＋
+              </button>
+            </div>
+          )}
+          <button type="button" className="warehouse-craft-do" disabled={pending || max < 1} onClick={runCraft}>
+            {t.craft}
+          </button>
+        </div>
+      )}
     </section>
   )
 }

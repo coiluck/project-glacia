@@ -76,10 +76,9 @@ export interface BaseGuideStep {
   speaker?: string // 喋るキャラの CharacterMaster.id。省略すると System
   textKey: string // tutorial.json のキー
   focus?: BaseGuideFocus[] // 先頭に矢印が付く
-  left?: boolean // 吹き出しを左上に出す。右から出るマスの詳細を指すとき
   dragHint?: boolean // 配置のドラッグのお手本を出すか。wait が place のときだけ使う
-  // tap: 説明（どこかをタップで次へ）/ select: そのマスを押すまで待つ / members: キャラの一覧を開くまで待つ
+  // tap: 説明（どこかをタップで次へ）/ members: キャラの一覧を開くまで待つ
   // place: そのキャラをそのマスに立たせるまで待つ
-  // 操作を待つ間は、注目箇所の外は押せない。place の間はマスも押せない（押すと一覧が閉じるので）
-  wait: 'tap' | { select: Axial } | 'members' | { place: string; at: Axial }
+  // 操作を待つ間は、注目箇所の外は押せない。マスも押せない（押すと一覧が閉じるので）
+  wait: 'tap' | 'members' | { place: string; at: Axial }
 }

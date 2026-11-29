@@ -1,9 +1,9 @@
-import type { MeResponse } from '../contract'
+import type { CraftPayload, MeResponse } from '../contract'
 import { items } from '../../data/items'
-import { addItems, hasItems, spendItems } from '../inventory/inventory'
+import { addItems, hasItems, spendItems } from './inventory'
 
-// 精錬所で手持ちの素材を recipe どおりに合成する
-export function refine(me: MeResponse, itemId: string, count: number): MeResponse {
+// 手持ちの素材を recipe どおりに合成する
+export function craftItem(me: MeResponse, { itemId, count }: CraftPayload): MeResponse {
   const recipe = items[itemId]?.recipe
   if (!recipe) throw new Error(`合成できないアイテム: ${itemId}`)
   if (!Number.isInteger(count) || count <= 0) throw new Error(`個数が不正: ${count}`)

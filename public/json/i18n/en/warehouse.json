@@ -6,7 +6,7 @@
   "sources": "Obtained from",
   "sourcesNote": "Filled: guaranteed. Outlined: chance",
   "noDrop": "Does not drop",
-  "noDropRecipe": "Does not drop. Craft it at the refinery",
+  "noDropRecipe": "Does not drop. Craft it from materials",
   "chapter": "Ch. {0}",
   "lockedChapter": "{1} in Ch. {0}",
   "lockedSep": ", ",
@@ -14,5 +14,6 @@
   "recipe": "Recipe",
   "usage": "Used for",
   "limitBreak": "Limit break",
-  "skillLevel": "{0} Lv{1}"
+  "skillLevel": "{0} Lv{1}",
+  "craft": "Craft"
 }

@@ -12,6 +12,8 @@
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
   animation: warehouse-panel 0.4s ease-out both;
+  display: flex;
+  flex-direction: column;
 }
 @keyframes warehouse-panel {
   from {
@@ -329,4 +331,74 @@
   font-size: 18px;
   font-weight: 600;
   color: var(--ink-dim);
+}
+
+
+
+/* 合成 */
+.warehouse-craft {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+.warehouse-craft-qty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.warehouse-craft-qty button {
+  width: 52px;
+  height: 56px;
+  font-family: inherit;
+  font-size: 24px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  cursor: pointer;
+  transition: background 0.12s ease-out;
+}
+.warehouse-craft-qty button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+.warehouse-craft-qty button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.warehouse-craft-qty b {
+  min-width: 96px;
+  font-family: 'CaviarDreams', sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  color: #fff;
+}
+.warehouse-craft-qty small {
+  margin-left: 4px;
+  font-size: 18px;
+  color: var(--ink-dim);
+}
+.warehouse-craft-do {
+  flex: 1;
+  height: 64px;
+  font-family: inherit;
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  color: #14181b;
+  background: linear-gradient(to right, var(--ice), var(--ice-2));
+  border: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  cursor: pointer;
+  transition: filter 0.12s ease-out;
+}
+.warehouse-craft-do:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.warehouse-craft-do:disabled {
+  color: var(--ink-mute);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: default;
 }

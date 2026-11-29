@@ -38,7 +38,6 @@ const TILE_TERRAIN: Record<BaseTileKind, TerrainKind> = {
   resource: 'ore',
   blocked: 'snow',
   tower: 'thaw',
-  refinery: 'thaw',
 }
 const elevationOf = (tile: BaseTile) => (tile.kind === 'blocked' ? 1 : 0)
 
@@ -112,7 +111,6 @@ const isSelectable = (tile: BaseTile) => tile.kind !== 'blocked'
 
 function artOf(tile: BaseTile, building: BaseBuilding | undefined): ArtKind | null {
   if (tile.kind === 'tower') return 'tower'
-  if (tile.kind === 'refinery') return 'refinery'
   if (building && building.kind !== 'pipe') return building.kind
   return null
 }

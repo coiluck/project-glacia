@@ -5,7 +5,6 @@ import type { BaseGuideStep } from '../../features/tutorial/guide'
 
 // 画面の状態のうち、操作を待つステップが見るもの
 interface GuideWatch {
-  selectedKey: string | null
   membersOpen: boolean
   members: Record<string, string> // キャラの id -> 立っているマスの axialKey
 }
@@ -14,8 +13,7 @@ interface GuideWatch {
 function reached(wait: BaseGuideStep['wait'], watch: GuideWatch): boolean {
   if (wait === 'tap') return false
   if (wait === 'members') return watch.membersOpen
-  if ('place' in wait) return watch.members[wait.place] === axialKey(wait.at)
-  return watch.selectedKey === axialKey(wait.select)
+  return watch.members[wait.place] === axialKey(wait.at)
 }
 
 // 基地のガイドの進行

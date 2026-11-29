@@ -508,7 +508,7 @@
   padding: 0 28px;
   font-size: 24px;
   letter-spacing: 0.14em;
-  background: linear-gradient(120deg, #f0d48a, #d9a441);
+  background: linear-gradient(to right, rgb(107, 191, 252), rgb(102, 255, 255));
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
 }
 .bp-gold,
@@ -683,7 +683,7 @@
   font-family: 'CaviarDreams', sans-serif;
   font-size: 20px;
   font-weight: 600;
-  background: #acfdf2;
+  background: #fcfdff;
 }
 .bp-cost,
 .bp-cost * {
@@ -922,190 +922,6 @@
 }
 @keyframes bp-blink {
   50% { opacity: 0.45; }
-}
-
-/* ----- 精錬所 ----- */
-.bp-gold > span:only-child {
-  margin: 0 auto;
-}
-.bp-tabs {
-  display: flex;
-  gap: 4px;
-}
-.page-base .bp-tabs button {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 46px;
-  font-size: 19px;
-  color: var(--ink-dim);
-  background: rgba(255, 255, 255, 0.05);
-  border-bottom: 3px solid transparent;
-}
-.page-base .bp-tabs button:hover {
-  background: rgba(255, 255, 255, 0.09);
-}
-.page-base .bp-tabs button.is-on {
-  color: var(--ink);
-  background: rgba(127, 224, 255, 0.12);
-  border-bottom-color: var(--accent);
-}
-.bp-tabs small {
-  min-width: 24px;
-  padding: 0 6px;
-  font-family: 'CaviarDreams', sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: #06222b;
-  background: var(--accent);
-  border-radius: 12px;
-}
-.bp-car-card[class*='is-rarity-'] .bp-car-icon {
-  background: var(--rarity);
-}
-.page-base .bp-dots button.is-dim:not(.is-on) {
-  opacity: 0.4;
-}
-.bp-flow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.25);
-  outline: 1px solid var(--line);
-  outline-offset: -1px;
-}
-.bp-flow-ins {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.bp-flow-in,
-.bp-flow-out {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 10px 6px 6px;
-}
-.bp-flow-in b,
-.bp-flow-out b {
-  flex: 1;
-  min-width: 0;
-  font-size: 19px;
-  font-weight: normal;
-}
-.bp-flow-in > span:last-child {
-  font-family: 'CaviarDreams', sans-serif;
-  font-size: 17px;
-  color: var(--ink-dim);
-  white-space: nowrap;
-}
-.bp-flow-in em {
-  font-size: 21px;
-  color: var(--ink);
-}
-.bp-flow-in.is-short em {
-  color: #ff8f80;
-}
-.bp-flow-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  background: #10171f;
-  outline: 2px solid var(--rarity);
-  outline-offset: -2px;
-}
-.bp-flow-icon .base-item-icon {
-  width: 26px;
-  height: 26px;
-}
-.bp-flow-arrow {
-  position: relative;
-  flex: none;
-  width: 30px;
-  height: 3px;
-  background: var(--gold);
-}
-.bp-flow-arrow::after {
-  content: '';
-  position: absolute;
-  top: -6px;
-  right: -2px;
-  width: 12px;
-  height: 12px;
-  border-top: 3px solid var(--gold);
-  border-right: 3px solid var(--gold);
-  transform: rotate(45deg);
-}
-.bp-flow-out {
-  flex: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  width: 136px;
-  padding: 12px 8px;
-  text-align: center;
-  outline-offset: -1px;
-}
-.bp-flow-out .bp-flow-icon {
-  width: 56px;
-  height: 56px;
-}
-.bp-flow-out .bp-flow-icon .base-item-icon {
-  width: 34px;
-  height: 34px;
-}
-.bp-flow-out > span:last-child {
-  font-family: 'CaviarDreams', sans-serif;
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--gold);
-}
-/* 個数 */
-.bp-qty {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.bp-qty > span {
-  margin-right: auto;
-  font-size: 18px;
-  color: var(--ink-dim);
-}
-.page-base .bp-qty button {
-  width: 52px;
-  height: 44px;
-  font-size: 24px;
-  background: rgba(255, 255, 255, 0.08);
-  outline: 1px solid rgba(255, 255, 255, 0.2);
-  outline-offset: -1px;
-}
-.page-base .bp-qty button:hover:not(:disabled) {
-  background: rgba(127, 224, 255, 0.18);
-}
-.page-base .bp-qty button:disabled {
-  opacity: 0.35;
-}
-.bp-qty b {
-  min-width: 96px;
-  font-family: 'CaviarDreams', sans-serif;
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1;
-  text-align: center;
-}
-.bp-qty b i {
-  margin-left: 4px;
-  font-size: 18px;
-  font-style: normal;
-  color: var(--ink-dim);
 }
 
 /* ----- 暖房塔 ----- */

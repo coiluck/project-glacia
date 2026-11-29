@@ -24,7 +24,5 @@
   "basePlace": "Try placing me on the glowing tile.",
   "baseWarm": "It's warm around me now. A mage warms the tile they stand on and the tiles next to it.",
   "baseWork": "Buildings in a member's work range work faster. With a Storehouse in range, the member carries goods there, so they can be held longer.",
-  "baseSelectRefinery": "Next to the Heat Tower is the Refinery. Tap it.",
-  "baseRefinery": "Here you can combine materials into the next grade. It uses no heat.",
   "baseOutro": "You can move members any time by opening the panel. Let's spread the heat little by little."
 }

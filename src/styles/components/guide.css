@@ -129,10 +129,6 @@
   width: 760px;
   visibility: hidden;
 }
-.guide-box-wrap.is-left {
-  right: auto;
-  left: 48px;
-}
 .guide-box-wrap.is-in {
   visibility: visible;
   animation: guide-box-in 0.28s ease-out both;
