@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from '../../i18n'
 import { hasToken } from '../../api/session'
 import { saveSettings } from '../../api/actions/settings'
 import { useSettingsStore } from '../../stores/settingsStore'
 import credits from './credit.md?raw'
 import terms from './terms.md?raw'
+import { parseCredits, parseTerms, type DocLine } from './docs'
 
 interface StartActionsProps {
   buttonText: string
@@ -13,6 +14,9 @@ interface StartActionsProps {
 
 // package.json の version（vite の define 経由でビルド時に埋め込まれる）
 const APP_VERSION = `ver ${__APP_VERSION__}`
+
+const CREDITS = parseCredits(credits)
+const TERMS = parseTerms(terms)
 
 const LANGS = [
   { code: 'ja', label: '日本語' },
@@ -91,11 +95,12 @@ export default function StartActions({ buttonText, onClick }: StartActionsProps)
             style={{ left: langPos.left, bottom: langPos.bottom }}
             onClick={(e) => e.stopPropagation()}
           >
+            <p className="start-actions-lang-head">{t.language}</p>
             {LANGS.map((l) => (
               <button
                 key={l.code}
                 type="button"
-                className="start-actions-lang-option"
+                className={`start-actions-lang-option${selectedLang === l.code ? ' is-active' : ''}`}
                 onClick={() => {
                   setSettings({ lang: l.code })
                   // ログイン前は保存せず、ログインか登録のときにまとめて保存する（api/actions/auth.ts）
@@ -103,9 +108,6 @@ export default function StartActions({ buttonText, onClick }: StartActionsProps)
                   setLanguageOpen(false)
                 }}
               >
-                <span className="start-actions-lang-check">
-                  {selectedLang === l.code ? '✓' : ''}
-                </span>
                 {l.label}
               </button>
             ))}
@@ -113,43 +115,93 @@ export default function StartActions({ buttonText, onClick }: StartActionsProps)
         </div>
       )}
 
-      {/* クレジットmodal */}
+      {/* クレジット */}
       {creditOpen && (
-        <div className="start-actions-overlay fade-in" onClick={() => setCreditOpen(false)}>
-          <div className="start-actions-modal fade-in" onClick={(e) => e.stopPropagation()}>
-            <h2 className="start-actions-title">{t.credit}</h2>
-            <div className="start-actions-text" style={{ whiteSpace: 'pre-wrap' }}>
-              {credits}
-            </div>
-            <button
-              type="button"
-              className="start-actions-close"
-              onClick={() => setCreditOpen(false)}
-            >
-              {c.close}
-            </button>
+        <StartDialog title={t.credit} closeLabel={c.close} onClose={() => setCreditOpen(false)}>
+          <div className="start-credit">
+            {CREDITS.map((g) => (
+              <section key={g.heading}>
+                <h3>{g.heading}</h3>
+                <ul>
+                  {g.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
-        </div>
+        </StartDialog>
       )}
 
-      {/* 利用規約modal */}
+      {/* 利用規約 */}
       {termsOpen && (
-        <div className="start-actions-overlay fade-in" onClick={() => setTermsOpen(false)}>
-          <div className="start-actions-modal fade-in" onClick={(e) => e.stopPropagation()}>
-            <h2 className="start-actions-title">{t.terms}</h2>
-            <div className="start-actions-text" style={{ whiteSpace: 'pre-wrap' }}>
-              {terms}
-            </div>
-            <button
-              type="button"
-              className="start-actions-close"
-              onClick={() => setTermsOpen(false)}
-            >
-              {c.close}
-            </button>
+        <StartDialog
+          title={t.terms}
+          meta={TERMS.date}
+          wide
+          closeLabel={c.close}
+          onClose={() => setTermsOpen(false)}
+        >
+          <div className="start-terms">
+            {TERMS.preamble.map((l, i) => (
+              <TermsLine key={i} line={l} />
+            ))}
+            {TERMS.articles.map((a) => (
+              <section key={a.no} className="start-terms-article">
+                <div className="start-terms-article-head">
+                  <span className="start-terms-article-no">{a.no}</span>
+                  <h3>{a.title}</h3>
+                </div>
+                {a.lines.map((l, i) => (
+                  <TermsLine key={i} line={l} />
+                ))}
+              </section>
+            ))}
           </div>
-        </div>
+        </StartDialog>
       )}
     </>
+  )
+}
+
+interface StartDialogProps {
+  title: string
+  meta?: string
+  wide?: boolean
+  closeLabel: string
+  onClose: () => void
+  children: ReactNode
+}
+
+// クレジット・利用規約
+function StartDialog({ title, meta, wide, closeLabel, onClose, children }: StartDialogProps) {
+  return (
+    <div className="start-dialog fade-in">
+      <div className="start-dialog-backdrop" onClick={onClose} />
+      <div className="start-dialog-safe">
+        <section className={`start-dialog-box${wide ? ' is-wide' : ''}`}>
+          <header className="start-dialog-head">
+            <h2>{title}</h2>
+            {meta && <span className="start-dialog-meta">{meta}</span>}
+          </header>
+          <div className="start-dialog-main">{children}</div>
+          <footer className="start-dialog-foot">
+            <button type="button" className="start-dialog-close" onClick={onClose}>
+              {closeLabel}
+            </button>
+          </footer>
+        </section>
+      </div>
+    </div>
+  )
+}
+
+function TermsLine({ line }: { line: DocLine }) {
+  if (!line.n) return <p className="start-terms-line">{line.text}</p>
+  return (
+    <p className="start-terms-line is-item">
+      <span className="start-terms-num">{line.n === '・' ? '・' : `${line.n}.`}</span>
+      <span>{line.text}</span>
+    </p>
   )
 }

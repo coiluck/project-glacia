@@ -39,7 +39,7 @@ const BANNER_TITLE_KEYS = {
   standard: 'bannerStandard',
 } as const satisfies Record<BannerId, keyof typeof RECRUIT_TRANSLATION_MAPPING>
 
-// 召集の画面と、その召集の交換所
+// 召集の画面と、交換所。交換所はどの召集から入っても常設召集の（★3全員）
 type View = { kind: 'banner' } | { kind: 'exchange'; selected: string }
 
 export default function RecruitPage() {
@@ -129,7 +129,6 @@ export default function RecruitPage() {
           <RecruitExchange
             key={view.selected}
             masterId={view.selected}
-            title={bannerTitle(banner)}
             dupe={dupeOf(view.selected)}
             nameOf={nameOf}
             t={t}
@@ -159,7 +158,7 @@ export default function RecruitPage() {
                     <span className="recruit-tab-label">{bannerTitle(id)}</span>
                   </button>
                 ))
-              : targets[banner].map((id) => (
+              : targets.standard.map((id) => (
                   <button
                     key={id}
                     type="button"
@@ -191,7 +190,7 @@ export default function RecruitPage() {
               <button
                 type="button"
                 className="recruit-points-link"
-                onClick={() => setView({ kind: 'exchange', selected: targets[banner][0] })}
+                onClick={() => setView({ kind: 'exchange', selected: targets.standard[0] })}
               >
                 {full ? t.exchange : t.exchangeShop}
               </button>

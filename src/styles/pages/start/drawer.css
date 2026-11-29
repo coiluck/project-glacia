@@ -1,0 +1,94 @@
+.start-drawer {
+  --line: rgba(255, 255, 255, 0.2);
+  --ink: #e4e7ea;
+  --ink-dim: #b0b7bd;
+  --frost: #7fe0ff;
+  --select: #d9dee2;
+  --short: #e07a6e;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+.start-drawer-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(6, 8, 39, 0) 20%, rgba(6, 8, 39, 0.5));
+}
+
+.start-drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: calc(860px * var(--scale));
+  animation: start-drawer-slide 0.35s ease-out both;
+}
+@keyframes start-drawer-slide {
+  from {
+    opacity: 0;
+    transform: translateX(40%);
+  }
+}
+.start-drawer-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 860px;
+  height: calc(100% / var(--scale));
+  padding: 110px 80px 64px 170px;
+  background: rgba(5, 7, 20, 0.5);
+  clip-path: polygon(120px 0, 100% 0, 100% 100%, 0 100%);
+  transform: scale(var(--scale));
+  transform-origin: top left;
+}
+.start-drawer-inner * {
+  color: var(--ink);
+}
+
+/* 閉じる */
+.start-drawer-close {
+  position: absolute;
+  top: 40px;
+  right: 48px;
+  width: 76px;
+  height: 56px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+  cursor: pointer;
+  transition: background 0.12s ease-out;
+}
+.start-drawer-close::before,
+.start-drawer-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition: background 0.12s ease-out;
+}
+.start-drawer-close::after {
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+@media (hover: hover) {
+  .start-drawer-close:hover {
+    background: var(--frost);
+  }
+  .start-drawer-close:hover::before,
+  .start-drawer-close:hover::after {
+    background: #111;
+  }
+}
+
+.start-drawer-title {
+  margin-bottom: 40px;
+  padding-bottom: 18px;
+  font-family: 'SoukouMincho', serif;
+  font-size: 44px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  border-bottom: 1px solid var(--line);
+}

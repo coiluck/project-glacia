@@ -1,16 +1,14 @@
-import { fill } from '../../../i18n'
 import { dupeLabel, dupeSteps } from '../dupe'
 import type { RecruitTexts } from '../texts'
 
 interface RecruitExchangeProps {
   masterId: string
-  title: string // どちらの召集の交換所か
   dupe: number | null
   nameOf: (masterId: string) => string
   t: RecruitTexts
 }
 
-export default function RecruitExchange({ masterId, title, dupe, nameOf, t }: RecruitExchangeProps) {
+export default function RecruitExchange({ masterId, dupe, nameOf, t }: RecruitExchangeProps) {
   const name = nameOf(masterId)
 
   return (
@@ -21,7 +19,7 @@ export default function RecruitExchange({ masterId, title, dupe, nameOf, t }: Re
         alt=""
       />
       <div className="recruit-type">
-        <p className="recruit-kicker">{fill(t.exchangeKicker, title)}</p>
+        <p className="recruit-kicker">{t.exchangeShop}</p>
         <h1 className={`recruit-name${name.length > 4 ? ' is-long' : ''}`}>{name}</h1>
         <p className="recruit-stars">
           ★★★<span>{dupeLabel(dupe, t)}</span>
