@@ -23,6 +23,6 @@
   "baseOpenMembers": "Instead of pipes, members can keep tiles warm too. Tap here.",
   "basePlace": "Try placing me on the glowing tile.",
   "baseWarm": "It's warm around me now. A mage warms the tile they stand on and the tiles next to it.",
-  "baseWork": "Buildings in a member's work range work faster. With a Storehouse in range, the member carries goods there, so they can be held longer.",
+  "baseWork": "Buildings in a member's work range work faster.",
   "baseOutro": "You can move members any time by opening the panel. Let's spread the heat little by little."
 }

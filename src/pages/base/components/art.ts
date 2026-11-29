@@ -49,7 +49,6 @@ export const ART_TOP: Record<ArtKind, number> = {
   tower: -150,
   mine: -102,
   library: -84,
-  storage: -58,
 }
 
 // 絵の上に浮かぶ印
@@ -57,5 +56,4 @@ export const EMBLEMS: Record<ArtKind, string> = {
   tower: 'M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8Z',
   mine: 'M5 19 14 10 M7 5c4-2 9-1 12 2-3-1-7-.5-9 1.5 M13 9l2 2',
   library: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4Z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6Z',
-  storage: 'M4 8 12 4l8 4v8l-8 4-8-4Z M4 8l8 4 8-4 M12 12v8',
 }

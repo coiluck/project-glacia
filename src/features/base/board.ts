@@ -7,8 +7,7 @@ import {
   MINE_OUTPUTS,
   MINE_RATES,
   RESOURCE_GRADES,
-  SELF_STORAGE_HOURS,
-  STORAGE_HOURS,
+  STORE_HOURS,
   TOWER_LEVELS,
 } from '../../data/base'
 import type { BaseBuildingKind, BaseClassEffect, BaseOutputDef } from '../../data/base'
@@ -27,9 +26,7 @@ export interface BuildingStatus {
   building: BaseBuilding
   active: boolean // 動いているか。配管は暖房塔につながっているか
   rate: number // 1時間あたりの生産量。作る物の cost で割ると個数。動いていない建物と、採掘場・書庫以外は 0
-  hours: number // 貯められる時間
   workerIds: string[] // 速さを上げているキャラ。作業範囲に入っている全員
-  carrierId?: string // 貯蔵庫へ運んでいるキャラ
 }
 
 export interface BaseAnalysis {
@@ -129,7 +126,6 @@ export function analyzeBase(base: BaseRow, characters: UserCharacter[]): BaseAna
     building,
     active: building.kind === 'pipe' ? pipes.has(key) : warm.has(key),
   }))
-  const storages = entries.filter((e) => e.building.kind === 'storage' && e.active)
 
   // 熱の使用量
   const heatUsed = entries
@@ -143,26 +139,11 @@ export function analyzeBase(base: BaseRow, characters: UserCharacter[]): BaseAna
     // 作業範囲のキャラ全員の効果を足した分だけ速くなる
     const boost = covering.reduce((sum, m) => sum + workBoost(m.level, m.effect), 0)
 
-    // 範囲に動いている貯蔵庫もあるキャラがいれば、その貯蔵庫の上限時間まで貯められる
-    let hours = SELF_STORAGE_HOURS
-    let carrierId: string | undefined
-    for (const m of covering) {
-      for (const s of storages) {
-        const h = STORAGE_HOURS[s.building.level - 1]
-        if (inRange(m, s.pos) && h > hours) {
-          hours = h
-          carrierId = m.id
-        }
-      }
-    }
-
     buildings[key] = {
       building,
       active,
       rate: active ? baseRate(pos, building) * (1 + boost) : 0,
-      hours,
       workerIds: covering.map((m) => m.id),
-      carrierId,
     }
   }
 
@@ -174,7 +155,7 @@ export function analyzeBase(base: BaseRow, characters: UserCharacter[]): BaseAna
 export function storedOf(status: BuildingStatus, elapsedHours: number): { count: number; progress: number } {
   const { building } = status
   const cost = outputsOf(building.kind).find((o) => o.itemId === building.output)!.cost
-  const amount = (building.progress ?? 0) + status.rate * Math.min(elapsedHours, status.hours)
+  const amount = (building.progress ?? 0) + status.rate * Math.min(elapsedHours, STORE_HOURS)
   const count = Math.floor(amount / cost)
   return { count, progress: amount - count * cost }
 }

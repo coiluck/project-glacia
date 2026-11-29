@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { baseBuildings, TOWER_LEVELS } from '../../../data/base'
+import { baseBuildings } from '../../../data/base'
 import type { BaseBuildingKind } from '../../../data/base'
 import { baseTileMap } from '../../../data/baseTerrain'
 import { items } from '../../../data/items'
@@ -12,7 +12,7 @@ import { fill } from '../../../i18n'
 import { gradeStep, heatBlocked, previewWith } from '../view'
 import type { BaseView } from '../view'
 
-const KINDS: BaseBuildingKind[] = ['mine', 'library', 'storage', 'pipe']
+const KINDS: BaseBuildingKind[] = ['mine', 'library', 'pipe']
 
 // 建てられるかと、建てた後の値
 interface Choice {
@@ -35,12 +35,9 @@ function choiceOf(view: BaseView, tileKey: string, kind: BaseBuildingKind, outpu
   const cost = baseBuildings[kind].costs[0]
   const after = previewWith(view, { base_board: { ...base.base_board, [tileKey]: { kind, level: 1, output } } })
   const status = after.buildings[tileKey]
-  const storages = Object.values(base.base_board).filter((b) => b.kind === 'storage').length
-  const storageLimit = TOWER_LEVELS[base.base_tower_level - 1].storages
 
   let hard: string | null = null
   if (kind === 'mine' && tile.kind !== 'resource') hard = t.mineOnly
-  else if (kind === 'storage' && storages >= storageLimit) hard = fill(t.storageLimit, storageLimit)
   else if (kind === 'pipe' && !status.active) hard = t.reasonNotConnected
 
   let soft: string | null = null

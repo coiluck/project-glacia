@@ -5,7 +5,7 @@ import type { BaseBuildingKind } from '../../../data/base'
 import type { BaseView } from '../view'
 
 // 内訳に並べる順。BuildSection の建物の並びと同じ
-const KINDS: BaseBuildingKind[] = ['mine', 'library', 'storage', 'pipe']
+const KINDS: BaseBuildingKind[] = ['mine', 'library', 'pipe']
 
 // 熱の出力ぶんの目盛り。from から heat 個を光らせる
 function HeatCells({ total, from, heat }: { total: number; from: number; heat: number }) {

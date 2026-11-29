@@ -5,7 +5,6 @@ import type { DragHandlers } from '../useMemberDrag'
 import { fill } from '../../../i18n'
 import { boostOf, faceUrl, memberWork } from '../view'
 import type { BaseView } from '../view'
-import { EMBLEMS } from './art'
 import { Icon } from './detail'
 
 const SPEED_ICON = 'M4 18 9 12l4 3 7-8 M15 7h5v5'
@@ -24,7 +23,6 @@ function Work({ view, id }: { view: BaseView; id: string }) {
   const work = memberWork(view, id)
   const parts = [
     { kind: 'speed', d: SPEED_ICON, n: work.speed },
-    { kind: 'carry', d: EMBLEMS.storage, n: work.carry },
     { kind: 'warm', d: WARM_ICON, n: work.warm },
   ].filter((p) => p.n > 0)
   if (parts.length === 0) return null

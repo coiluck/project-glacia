@@ -8,7 +8,7 @@ import { chapters, isChapterCleared, isStagePlayable, type Stage } from '../../s
 import { expToNextRank, staminaMaxFor } from '../../src/data/rank'
 import { MULTI_PULL_COUNT, PULL_COST_MULTI, gachaPool, CEILING_PULLS } from '../../src/data/gacha'
 import { battleStageRegistry } from '../../src/data/battleStages'
-import { baseBuildings, type BaseBuildingKind } from '../../src/data/base'
+import { baseBuildings, STORE_HOURS, type BaseBuildingKind } from '../../src/data/base'
 import { baseTiles, TOWER_POS } from '../../src/data/baseTerrain'
 import type { MeResponse } from '../../src/features/contract'
 import { addItems } from '../../src/features/inventory/inventory'
@@ -303,7 +303,6 @@ type BuildStep =
 const BUILD_ORDER: BuildStep[] = [
   { kind: 'build', pos: P(4, 2), building: 'library', output: 'trainingRecordSmall' },
   { kind: 'build', pos: P(5, 2), building: 'pipe' },
-  { kind: 'build', pos: P(6, 1), building: 'storage' },
   { kind: 'build', pos: P(5, 1), building: 'mine', output: 'iceCrystal' },
   { kind: 'build', pos: P(6, 2), building: 'mine', output: 'steelScrap' },
   { kind: 'build', pos: P(3, 3), building: 'library', output: 'trainingRecordSmall' },
@@ -317,8 +316,8 @@ function baseValue(me: MeResponse, gap: number): number {
   const a = analyzeBase(me.user, me.characters)
   let v = 0
   for (const s of Object.values(a.buildings)) {
-    if (s.building.kind === 'library') v += s.rate * Math.min(s.hours, gap)
-    if (s.building.kind === 'mine') v += s.rate * Math.min(s.hours, gap) * 50
+    if (s.building.kind === 'library') v += s.rate * Math.min(STORE_HOURS, gap)
+    if (s.building.kind === 'mine') v += s.rate * Math.min(STORE_HOURS, gap) * 50
   }
   return v
 }

@@ -282,9 +282,6 @@
 .base-left-work .is-speed svg {
   stroke: var(--accent);
 }
-.base-left-work .is-carry svg {
-  stroke: var(--gold);
-}
 .base-left-work .is-warm svg {
   stroke: var(--heat);
 }

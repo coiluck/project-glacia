@@ -41,7 +41,6 @@ const BASE_TRANSLATION_MAPPING = Object.fromEntries(
     'pipe',
     'mine',
     'library',
-    'storage',
     'ice',
     'resource',
     'grade',
@@ -53,15 +52,12 @@ const BASE_TRANSLATION_MAPPING = Object.fromEntries(
     'reasonCurrency',
     'reasonNotConnected',
     'mineOnly',
-    'storageLimit',
     'stateActive',
     'stateIdle',
     'heatUse',
     'worker',
     'none',
-    'hours',
     'full',
-    'storageHours',
     'output',
     'unlockAt',
     'upgrade',
@@ -73,7 +69,6 @@ const BASE_TRANSLATION_MAPPING = Object.fromEntries(
     'memberStrip',
     'placed',
     'unplace',
-    'hoursChange',
     'startsWorking',
     'operation',
     'effect',
@@ -88,7 +83,6 @@ const BASE_TRANSLATION_MAPPING = Object.fromEntries(
     'backTo',
     'build',
     'heatShort',
-    'storageEffect',
     'ownedLabel',
     'prev',
     'next',
@@ -141,7 +135,7 @@ export default function BasePage() {
 
   const characters = useMemo(() => Object.values(owned), [owned])
   const analysis = useMemo(() => analyzeBase(base, characters), [base, characters])
-  const members = useMemo(() => boardMembers(base, analysis), [base, analysis])
+  const members = useMemo(() => boardMembers(base), [base])
   const stocks = stocksOf(analysis, Math.max(0, now - base.base_collected_at) / 3600)
 
   const select = (key: string | null) => {
@@ -247,7 +241,7 @@ export default function BasePage() {
 
   // 吸着中のマスに立たせたときに変わる建物
   const forecast = drag?.target
-    ? { buildings: forecastAt(view, drag.id, drag.target), hoursLabel: t.hoursChange, wakesLabel: t.startsWorking }
+    ? { buildings: forecastAt(view, drag.id, drag.target), wakesLabel: t.startsWorking }
     : null
 
   return (

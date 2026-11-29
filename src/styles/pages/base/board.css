@@ -332,10 +332,6 @@
   color: var(--accent-soft);
   border-color: var(--accent);
 }
-.base-forecast .is-carry {
-  color: var(--gold);
-  border-color: var(--gold);
-}
 .base-forecast .is-warm {
   font-family: inherit;
   font-size: 20px;
@@ -447,49 +443,7 @@
   height: 100%;
   filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.35));
 }
-.base-member.is-carrying {
-  animation: base-carry var(--dur) linear infinite;
-}
-.base-member.is-carrying .base-member-body {
-  animation: base-walk 0.42s ease-in-out infinite;
-}
-.base-member.is-carrying .base-member-chibi {
-  animation: base-face var(--dur) step-end infinite;
-}
-.base-member-load {
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 30px;
-  height: 30px;
-  margin-left: -15px;
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  animation: base-load var(--dur) step-end infinite;
-}
-/* 歩いているのは 6〜44% と 56〜94% */
-@keyframes base-carry {
-  0%, 6% { transform: translate(var(--ax), var(--ay)); }
-  44%, 56% { transform: translate(var(--bx), var(--by)); }
-  94%, 100% { transform: translate(var(--ax), var(--ay)); }
-}
-@keyframes base-face {
-  0% { transform: scaleX(var(--face)); }
-  50% { transform: scaleX(calc(var(--face) * -1)); }
-}
-/* 行きだけ素材を持つ */
-@keyframes base-load {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
-}
 @keyframes base-bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
-}
-@keyframes base-walk {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
 }

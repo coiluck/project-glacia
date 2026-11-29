@@ -1,5 +1,5 @@
 // 盤面に置ける建物。暖房塔は地形側に固定で持つ（data/baseTerrain.ts）
-export type BaseBuildingKind = 'pipe' | 'mine' | 'library' | 'storage';
+export type BaseBuildingKind = 'pipe' | 'mine' | 'library';
 
 export interface BaseBuildingDef {
   heat: number; // 動いているときに使う熱。配管は暖房塔につながっているときに使う
@@ -10,17 +10,13 @@ export const baseBuildings: Record<BaseBuildingKind, BaseBuildingDef> = {
   pipe: { heat: 1, costs: [100] },
   mine: { heat: 2, costs: [500, 1000, 2000, 4000, 8000] },
   library: { heat: 2, costs: [800, 1500, 3000, 6000, 12000] },
-  storage: { heat: 1, costs: [1000, 4000, 8000, 12000, 16000] },
 };
 
 export const MINE_RATES = [1, 1.1, 1.25, 1.4, 1.5]; // 採掘場と書庫の Lv ごとの生産量（1時間あたり）
 export const LIBRARY_RATES = [50, 60, 70, 80, 90]; // 書庫の Lv ごとの生産量（1時間あたり）
 
-// 貯蔵庫の Lv ごとの上限時間
-export const STORAGE_HOURS = [12, 16, 20, 24, 28];
-
-// 建物が自分の中に貯められる時間
-export const SELF_STORAGE_HOURS = 4;
+// 採掘場と書庫が貯められる時間
+export const STORE_HOURS = 12;
 
 // 暖房塔からの距離ごとの資源のマスの採掘量の倍率
 export const RESOURCE_GRADES = [1.0, 1.0, 1.0, 1.5];
@@ -52,7 +48,6 @@ export const LIBRARY_OUTPUTS: BaseOutputDef[] = [
 
 export interface TowerLevelDef {
   heat: number; // 熱の出力
-  storages: number; // 貯蔵庫の数の上限
   cost: number; // 前の Lv からこの Lv にする紙幣。Lv1 は 0
   clearedChapter?: number; // この章をクリアしていること
   rank?: number; // アカウントランクがこれ以上であること
@@ -60,10 +55,10 @@ export interface TowerLevelDef {
 
 // 暖房塔の Lv ごとの値
 export const TOWER_LEVELS: TowerLevelDef[] = [
-  { heat: 10, storages: 1, cost: 0 },
-  { heat: 14, storages: 2, cost: 5000, clearedChapter: 1, rank: 5 },
-  { heat: 18, storages: 2, cost: 15000, clearedChapter: 2, rank: 15 },
-  { heat: 22, storages: 3, cost: 40000, clearedChapter: 3, rank: 25 },
+  { heat: 10, cost: 0 },
+  { heat: 14, cost: 5000, clearedChapter: 1, rank: 5 },
+  { heat: 18, cost: 15000, clearedChapter: 2, rank: 15 },
+  { heat: 22, cost: 40000, clearedChapter: 3, rank: 25 },
 ];
 
 // 基地に立たせられるキャラの数

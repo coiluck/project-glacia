@@ -83,10 +83,6 @@ export default function TowerPanel({ view, onClose }: Props) {
                     <small>{t.towerHeat}</small>
                     <b>{def.heat}</b>
                   </span>
-                  <span>
-                    <small>{t.storage}</small>
-                    <b>{def.storages}</b>
-                  </span>
                 </span>
               </div>
             </li>

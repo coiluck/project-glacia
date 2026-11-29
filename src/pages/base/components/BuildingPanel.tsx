@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
-import { baseBuildings, STORAGE_HOURS } from '../../../data/base'
+import { baseBuildings, STORE_HOURS } from '../../../data/base'
 import { items } from '../../../data/items'
 import { keyToAxial, outputsOf } from '../../../features/base/board'
 import BillIcon from '../../../components/common/BillIcon'
@@ -65,11 +65,11 @@ export default function BuildingPanel({ view, tileKey, stock, onClose }: Props) 
 
   // 採掘場と書庫は貯まった数の大きい輪を出す
   let hero: ReactNode = null
-  // 貯蔵庫と配管は輪の代わりに効果の行を出す
+  // 配管は輪の代わりに効果の行を出す
   let effect: string | null = null
   if (outputCost !== undefined) {
     const perHour = status.rate / outputCost
-    const cap = Math.floor((status.rate * status.hours) / outputCost)
+    const cap = Math.floor((status.rate * STORE_HOURS) / outputCost)
     const count = stock?.count ?? 0
     hero = (
       <div className={`bp-hero${stock?.full ? ' is-gold' : ''}`}>
@@ -95,8 +95,6 @@ export default function BuildingPanel({ view, tileKey, stock, onClose }: Props) 
         </div>
       </div>
     )
-  } else if (kind === 'storage') {
-    effect = fill(t.storageEffect, fill(t.hours, STORAGE_HOURS[building.level - 1]))
   } else {
     effect = t.warmTiles
   }
@@ -176,7 +174,7 @@ export default function BuildingPanel({ view, tileKey, stock, onClose }: Props) 
                 <span className="bp-none">{t.none}</span>
               )}
             </Row>
-            <Row label={t.storeTime}>{fill(t.fullAfter, status.hours)}</Row>
+            <Row label={t.storeTime}>{fill(t.fullAfter, STORE_HOURS)}</Row>
           </>
         )}
       </div>
@@ -194,15 +192,6 @@ export default function BuildingPanel({ view, tileKey, stock, onClose }: Props) 
                     <dt>{t.perHourLabel}</dt>
                     <dd>
                       {formatPerHour(status.rate / outputCost)} → <b>{formatPerHour(upgraded.rate / outputCost)}</b>
-                    </dd>
-                  </div>
-                )}
-                {kind === 'storage' && (
-                  <div>
-                    <dt>{t.storageHours}</dt>
-                    <dd>
-                      {fill(t.hours, STORAGE_HOURS[building.level - 1])} →{' '}
-                      <b>{fill(t.hours, STORAGE_HOURS[building.level])}</b>
                     </dd>
                   </div>
                 )}
