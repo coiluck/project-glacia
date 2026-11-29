@@ -180,6 +180,20 @@ function ScenarioRunner({ scenarioId, replay }: { scenarioId: string; replay: bo
     return () => window.clearTimeout(timer)
   }, [auto, autoSpeed, isTyping, pendingChoice, isLogOpen, snapshot])
 
+  // Enter でもクリックと同じく進める
+  const onEnter = useEffectEvent(() => {
+    void handleClick()
+  })
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.repeat) return
+      e.preventDefault()
+      onEnter()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   // prev: 1個前の状態に戻す
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation()
