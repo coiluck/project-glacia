@@ -8,7 +8,6 @@ export const RECRUIT_TRANSLATION_MAPPING = {
   pointsCost: 'pointsCost',
   exchange: 'exchange',
   exchangeShop: 'exchangeShop',
-  exchangeKicker: 'exchangeKicker',
   pullsToExchange: 'pullsToExchange',
   pullSingle: 'pullSingle',
   pullMulti: 'pullMulti',
