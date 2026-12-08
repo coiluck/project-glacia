@@ -1,7 +1,7 @@
 import type { JSX } from 'react'
 import { ART_TOP, boxDims, EMBLEMS, faceQuad, lerp, onLeft, onRight, onTop, pts, ring, SQUASH } from './art'
-import type { ArtKind, BoxDims, Point } from './art'
-import { Band, Beam, Box, Cylinder, Dome, Frustum, Gable, HexPrism, Line, Shard } from './shapes'
+import type { ArtKind, Point } from './art'
+import { Band, Beam, Box, Cylinder, Frustum, Gable, HexPrism, Line, Shard } from './shapes'
 
 // 建物の土台
 const Foundation = () => <HexPrism r={50} h={7} y={0} />
@@ -66,28 +66,6 @@ function Tower() {
         <ellipse className="art-fire" cx={0} cy={-130} rx={9} ry={9 * SQUASH} />
         <Smoke x={0} y={-136} big />
         <Sparks x={0} y={-134} />
-      </g>
-    </>
-  )
-}
-
-// 精錬所。れんがの窯と煙突
-function Refinery() {
-  return (
-    <>
-      <g className="art-body">
-        <Foundation />
-        <Box b={boxDims(8, 60, 18, -16)} />
-        <Box b={boxDims(10, 5, 18, -74)} />
-        <Smoke x={18} y={-84} />
-        <Cylinder r={28} h={14} y={-7} />
-        <Dome r={28} hd={30} y={-21} />
-        <path className="art-fire" d="M-11,12 V-2 Q-11,-13 0,-13 Q11,-13 11,-2 V12 Q0,15 -11,12Z" />
-        <path className="art-rim" d="M-13,13 V-2 Q-13,-15 0,-15 Q13,-15 13,-2 V13" />
-        {/* 延べ棒 */}
-        <Box b={boxDims(8, 4, -33, 10)} />
-        <Box b={boxDims(8, 4, -27, 15)} />
-        <Box b={boxDims(8, 4, -30, 10)} />
       </g>
     </>
   )
@@ -203,50 +181,10 @@ function Library() {
   )
 }
 
-// 貯蔵庫。かまぼこ屋根の倉庫と木箱
-function Storage() {
-  const b: BoxDims = { w: 36, d: 15, h: 0, x: -3, y: -7 }
-  const R = 25
-  const N = 12
-  // 屋根の上の点。th は手前の地面から奥の地面までの角度
-  const at = (s: number, th: number): Point => {
-    const p = onTop(b, s, 0.5 + 0.5 * Math.cos(th))
-    return [p[0], p[1] - R * Math.sin(th)]
-  }
-  const center = onTop(b, 1, 0.5)
-  const door = Array.from({ length: 9 }, (_, i): Point => {
-    const [x, y] = at(1, (Math.PI * (i + 2)) / 12)
-    return [center[0] + (x - center[0]) * 0.62, center[1] + (y - center[1]) * 0.7]
-  })
-  return (
-    <>
-      <g className="art-body">
-        <Foundation />
-        {/* 奥の帯から順に描く */}
-        {Array.from({ length: N }, (_, i) => {
-          const t0 = (Math.PI * i) / N
-          const t1 = (Math.PI * (i + 1)) / N
-          return <polygon key={i} points={pts([at(0, t0), at(0, t1), at(1, t1), at(1, t0)])} />
-        })}
-        <polygon points={pts(Array.from({ length: N + 1 }, (_, i) => at(1, (Math.PI * i) / N)))} />
-        <polygon points={pts(door)} />
-        <polygon className="art-window" points={pts([door[0], door[door.length - 1], lerp(door[door.length - 1], door[0], 0.5)])} />
-        <Box b={boxDims(9, 9, -36, 6)} />
-        <Box b={boxDims(7, 7, -36, -3)} />
-        <Box b={boxDims(8, 8, -22, 14)} />
-        <Cylinder r={5} h={11} y={20} x={30} />
-        <Cylinder r={5} h={11} y={24} x={20} />
-      </g>
-    </>
-  )
-}
-
 const ARTS: Record<ArtKind, () => JSX.Element> = {
   tower: Tower,
-  refinery: Refinery,
   mine: Mine,
   library: Library,
-  storage: Storage,
 }
 
 const EMBLEM_PLATE = pts(ring(17, 0).map(([x, y]): Point => [x, y / SQUASH]))

@@ -18,10 +18,14 @@ function effectValue(effect: SkillEffect): number {
   }
 }
 
-// 説明文の {0} {1} … を def.effect の同じ添字の効果量で埋める。
-// 添字の並びは effectGrowth と同じ（どちらも def.effect 基準）
+// 説明文の {0} {1} … に入る効果量。添字の並びは effectGrowth と同じ（どちらも def.effect 基準）
+export function skillEffectValues(skill: Pick<ResolvedSkill, 'def'>): number[] {
+  return skill.def.effect.map(effectValue)
+}
+
+// 説明文の {0} {1} … を def.effect の同じ添字の効果量で埋める
 export function formatSkillDescription(template: string, skill: Pick<ResolvedSkill, 'def'>): string {
-  return fill(template, ...skill.def.effect.map(effectValue))
+  return fill(template, ...skillEffectValues(skill))
 }
 
 // 凸1つ分の効果を項目ごとの文にする。skillApTemplate は i18n の「スキルAP {0}」

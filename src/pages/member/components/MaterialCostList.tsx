@@ -9,13 +9,9 @@ const ITEM_TRANSLATION_MAPPING = Object.fromEntries(
 )
 
 // 強化に必要な素材の一覧。所持数／必要数を出し、足りない行に is-short を付ける
-// costsがnullなのは最大までアップデートしてるとき
-export default function MaterialCostList({ costs }: { costs: MaterialCost[] | null }) {
+export default function MaterialCostList({ costs }: { costs: MaterialCost[] }) {
   const tItem = useTranslations('items', ITEM_TRANSLATION_MAPPING)
-  const t = useTranslations('member', { costMax: 'costMax' })
   const owned = useInventoryStore((s) => s.items)
-
-  if (!costs) return <span className="member-detail-cost-empty">{t.costMax}</span>
 
   return (
     <ul className="member-detail-cost-list">
@@ -33,7 +29,8 @@ export default function MaterialCostList({ costs }: { costs: MaterialCost[] | nu
               {item ? tItem[item.nameKey] : cost.itemId}
             </span>
             <span className="member-detail-cost-count">
-              {have} / {cost.count}
+              {have}
+              <small> / {cost.count}</small>
             </span>
           </li>
         )

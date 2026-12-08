@@ -47,11 +47,6 @@ export function Frustum({ r1, r2, h, y }: { r1: number; r2: number; h: number; y
   )
 }
 
-// 丸屋根。y は縁の中心、hd は高さ
-export function Dome({ r, hd, y }: { r: number; hd: number; y: number }) {
-  return <path d={`M${-r},${n1(y)}A${r},${n1(r * SQUASH)} 0 0 0 ${r},${n1(y)}A${r},${hd} 0 0 0 ${-r},${n1(y)}Z`} />
-}
-
 export function Box({ b }: { b: BoxDims }) {
   const { w, d, h, x, y } = b
   const t = y - h

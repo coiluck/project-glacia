@@ -1,12 +1,12 @@
 import type { BasePayload } from '../../features/contract'
-import { baseClassEffects, RESOURCE_GRADES, STORAGE_HOURS } from '../../data/base'
+import { baseClassEffects, RESOURCE_GRADES, STORE_HOURS } from '../../data/base'
 import { baseTileMap } from '../../data/baseTerrain'
 import { characterMasters } from '../../data/characters'
 import type { UserCharacter } from '../../data/characters/types'
 import { memberLimit } from '../../features/base/base'
 import { analyzeBase, keyToAxial, outputsOf, storedOf, workBoost } from '../../features/base/board'
 import type { BaseAnalysis, BaseRow, BuildingStatus } from '../../features/base/board'
-import { axialKey, coordsInRange, distance } from '../../features/battle/hex'
+import { axialKey, coordsInRange } from '../../features/battle/hex'
 
 export type Labels = Record<string, string>
 
@@ -52,7 +52,7 @@ export function stocksOf(analysis: BaseAnalysis, elapsedHours: number): Map<stri
     if (!status.active || itemId === undefined) continue
     const cost = outputsOf(status.building.kind).find((o) => o.itemId === itemId)!.cost
     const stored = storedOf(status, elapsedHours)
-    const full = elapsedHours >= status.hours
+    const full = elapsedHours >= STORE_HOURS
     stocks.set(key, {
       key,
       status,
@@ -119,7 +119,6 @@ export function canStand(view: BaseView, characterId: string, key: string): bool
 export interface BuildingForecast {
   key: string
   speed?: number // 作業効率の上昇（割合）
-  hours?: [number, number] // 貯められる時間。立たせる前 → 後
   wakes?: boolean // 暖まって動き出す
 }
 
@@ -132,48 +131,28 @@ export function forecastAt(view: BaseView, characterId: string, key: string): Bu
     if (!s.active || s.building.kind === 'pipe') return []
     const f: BuildingForecast = { key: k }
     if (s.building.output !== undefined && s.workerIds.includes(characterId)) f.speed = boostOf(view, characterId)
-    if (s.building.output !== undefined && s.carrierId === characterId) f.hours = [before.buildings[k].hours, s.hours]
     if (!before.buildings[k].active) f.wakes = true
-    return f.speed !== undefined || f.hours || f.wakes ? [f] : []
+    return f.speed !== undefined || f.wakes ? [f] : []
   })
 }
 
-// 立っているキャラが速くしている・運んでいる・暖めて動かしている建物の数
-export function memberWork(view: BaseView, characterId: string): { speed: number; carry: number; warm: number } {
+// 立っているキャラが速くしている・暖めて動かしている建物の数
+export function memberWork(view: BaseView, characterId: string): { speed: number; warm: number } {
   const statuses = Object.entries(view.analysis.buildings)
   const producing = statuses.filter(([, s]) => s.active && s.building.output !== undefined)
   const { [characterId]: _current, ...others } = view.base.base_members
   const without = previewWith(view, { base_members: others })
   return {
     speed: producing.filter(([, s]) => s.workerIds.includes(characterId)).length,
-    carry: producing.filter(([, s]) => s.carrierId === characterId).length,
     warm: statuses.filter(([k, s]) => s.active && s.building.kind !== 'pipe' && !without.buildings[k].active).length,
   }
 }
 
-// 盤面に立っているキャラ。運ぶ先があるキャラは、建物と貯蔵庫の間を行き来する
+// 盤面に立っているキャラ
 export interface BoardMember {
   id: string
   key: string
-  carry?: { from: string; to: string; itemId: string }
 }
 
-export function boardMembers(base: BaseRow, analysis: BaseAnalysis): BoardMember[] {
-  const entries = Object.entries(analysis.buildings)
-  return Object.entries(base.base_members).map(([id, key]) => {
-    const effect = baseClassEffects[characterMasters[id]?.classId]
-    const from = entries.find(([, s]) => s.carrierId === id && s.building.output !== undefined)
-    if (!effect || !from) return { id, key }
-
-    // 範囲の中で一番長く貯められる貯蔵庫へ運ぶ
-    const pos = keyToAxial(key)
-    const storage = entries
-      .filter(
-        ([k, s]) =>
-          s.building.kind === 'storage' && s.active && distance(pos, keyToAxial(k)) <= effect.range,
-      )
-      .sort(([, a], [, b]) => STORAGE_HOURS[b.building.level - 1] - STORAGE_HOURS[a.building.level - 1])[0]
-    if (!storage) return { id, key }
-    return { id, key, carry: { from: from[0], to: storage[0], itemId: from[1].building.output! } }
-  })
-}
+export const boardMembers = (base: BaseRow): BoardMember[] =>
+  Object.entries(base.base_members).map(([id, key]) => ({ id, key }))

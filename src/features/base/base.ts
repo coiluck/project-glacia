@@ -120,10 +120,6 @@ export function buildBase(
     const connects = neighbors(pos).some((n) => axialKey(n) === axialKey(TOWER_POS) || pipes.has(axialKey(n)))
     if (!connects) throw new Error('暖房塔につながらない')
   }
-  if (kind === 'storage') {
-    const count = Object.values(board).filter((b) => b.kind === 'storage').length
-    if (count >= TOWER_LEVELS[me.user.base_tower_level - 1].storages) throw new Error('貯蔵庫の数が上限')
-  }
   checkOutput(kind, 1, output)
 
   return changeBase(me, now, (me) =>

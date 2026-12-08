@@ -2,6 +2,14 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslations } from '../../../i18n'
 import { paths } from '../../../router/paths'
+import { exchangeToday } from '../../../features/exchange/exchange'
+import { claimableDailySlots } from '../../../features/mission/daily'
+import { claimablePermanentIds } from '../../../features/mission/permanent'
+import { useCharacterStore } from '../../../stores/characterStore'
+import { useExchangeStore } from '../../../stores/exchangeStore'
+import { useMissionStore } from '../../../stores/missionStore'
+import { useProgressStore } from '../../../stores/progressStore'
+import { useRankStore } from '../../../stores/rankStore'
 import { selectStamina, useStaminaStore } from '../../../stores/staminaStore'
 import StaminaRecover from './StaminaRecover'
 
@@ -21,6 +29,22 @@ export default function MenuButtons() {
   const t = useTranslations('top', TRANSLATION_MAPPING)
   const stamina = useStaminaStore((s) => selectStamina(s).stamina)
   const staminaMax = useStaminaStore((s) => s.base.stamina_max)
+  const now = useStaminaStore((s) => s.now)
+  const rank = useRankStore((s) => s.rank)
+  const clearedStageIds = useProgressStore((s) => s.clearedStageIds)
+  const owned = useCharacterStore((s) => s.owned)
+  const missionBase = useMissionStore((s) => s.base)
+  const missionDone = useMissionStore((s) => s.done)
+  const exchangeBase = useExchangeStore((s) => s.base)
+
+  // 受け取れるものがあるか（共通メニューのバッジと同じ条件）
+  const missionNotice =
+    claimableDailySlots(missionBase, now).length > 0 ||
+    claimablePermanentIds(
+      { user: { rank, cleared_stage_ids: clearedStageIds }, characters: Object.values(owned) },
+      missionDone,
+    ).length > 0
+  const exchangeNotice = !exchangeToday(exchangeBase, now).claimed
 
   const [isStaminaOpen, setIsStaminaOpen] = useState(false)
 
@@ -67,13 +91,15 @@ export default function MenuButtons() {
       </div>
 
       <div className="top-menu-buttons-row">
-        <Link to={paths.mission}>
+        <Link to={paths.mission} className={missionNotice ? 'has-badge' : undefined}>
           <span>{t.mission}</span>
           <div className="top-menu-button-icon top-menu-button-mission-icon" />
+          {missionNotice && <i className="top-menu-button-badge" />}
         </Link>
-        <Link to={paths.exchange}>
+        <Link to={paths.exchange} className={exchangeNotice ? 'has-badge' : undefined}>
           <span>{t.exchange}</span>
           <div className="top-menu-button-icon top-menu-button-exchange-icon" />
+          {exchangeNotice && <i className="top-menu-button-badge" />}
         </Link>
         <Link to={paths.recruit}>
           <span>{t.recruit}</span>

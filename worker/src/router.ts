@@ -7,6 +7,7 @@ import * as auth from './routes/auth'
 import * as baseRoute from './routes/base'
 import * as battle from './routes/battle'
 import * as characters from './routes/characters'
+import * as craft from './routes/craft'
 import * as debug from './routes/debug'
 import * as exchange from './routes/exchange'
 import * as favorite from './routes/favorite'
@@ -35,6 +36,7 @@ export const COMMANDS: Record<string, Command<unknown>> = {
   '/mail': mail.claim,
   '/stamina/recover': stamina.recover,
   '/base': baseRoute.run,
+  '/craft': craft.craft,
   '/settings': settings.save,
   '/tutorial': tutorial.complete,
   '/debug/set': debug.set,

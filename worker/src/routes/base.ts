@@ -8,7 +8,6 @@ import {
   upgradeBase,
   upgradeTower,
 } from '../../../src/features/base/base'
-import { refine } from '../../../src/features/base/refine'
 import type { Command } from './types'
 
 // POST /base
@@ -30,8 +29,6 @@ export const run: Command<null> = (me, body, ctx) => {
       return { me: placeMember(me, b.characterId, b.pos, ctx.now), result: null }
     case 'upgradeTower':
       return { me: upgradeTower(me, ctx.now), result: null }
-    case 'refine':
-      return { me: refine(me, b.itemId, b.count), result: null }
     default:
       throw new Error('基地の種別が不正')
   }

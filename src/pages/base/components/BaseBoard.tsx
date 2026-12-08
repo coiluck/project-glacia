@@ -11,7 +11,6 @@ import type { TerrainKind } from '../../../features/battle/terrain'
 import TerrainDefs from '../../battle/components/TerrainDefs'
 import { TERRAIN_STYLES, terrainFill, tileHeight } from '../../battle/terrainStyles'
 import ItemIcon from '../../../components/common/ItemIcon'
-import { fill } from '../../../i18n'
 import { chibiUrl, gradeStep } from '../view'
 import type { BoardMember, BuildingForecast, Stock } from '../view'
 import type { DragHandlers } from '../useMemberDrag'
@@ -25,7 +24,6 @@ import { PipeHub, PipeHalf } from './PipeArt'
 const SIZE = 64 // 六角形の中心から頂点までの距離
 const THICKNESS = 20 // 通常のタイル1枚分の厚み
 const PADDING = 20
-const WALK_SPEED = 40 // 運ぶキャラの歩く速さ（px/秒）
 const FOOT_OFFSET = 12 // キャラはマスの中心より少し手前に立たせる
 const STOCK_GAP = 24 // 貯まった数の札は、絵の上に浮かぶ印より上に出す
 
@@ -38,7 +36,6 @@ const TILE_TERRAIN: Record<BaseTileKind, TerrainKind> = {
   resource: 'ore',
   blocked: 'snow',
   tower: 'thaw',
-  refinery: 'thaw',
 }
 const elevationOf = (tile: BaseTile) => (tile.kind === 'blocked' ? 1 : 0)
 
@@ -112,7 +109,6 @@ const isSelectable = (tile: BaseTile) => tile.kind !== 'blocked'
 
 function artOf(tile: BaseTile, building: BaseBuilding | undefined): ArtKind | null {
   if (tile.kind === 'tower') return 'tower'
-  if (tile.kind === 'refinery') return 'refinery'
   if (building && building.kind !== 'pipe') return building.kind
   return null
 }
@@ -169,40 +165,16 @@ function MemberSprite({
     ? { ...drag.grab(member.id), onClick: () => drag.onPick(member.id) }
     : { onClick: () => onSelect(member.key) }
 
-  // 持ち上げている間は、運んでいるキャラも立っているマスに戻す。歩いた先を立ち位置と見間違えないように
-  if (!member.carry || drag?.heldId) {
-    const p = local(member.key)
-    return (
-      <div
-        className={`base-member${state}`}
-        data-key={member.key}
-        data-selectable
-        style={{ transform: `translate(${p.x}px, ${p.y + FOOT_OFFSET}px)` }}
-        {...events}
-      >
-        <div className="base-member-body">{img}</div>
-      </div>
-    )
-  }
-
-  // 建物と貯蔵庫の間を行き来する。行きは素材を持つ
-  const a = local(member.carry.from)
-  const b = local(member.carry.to)
-  const walkSeconds = Math.hypot(b.x - a.x, b.y - a.y) / WALK_SPEED
-  const style = {
-    '--ax': `${a.x}px`,
-    '--ay': `${a.y + FOOT_OFFSET}px`,
-    '--bx': `${b.x}px`,
-    '--by': `${b.y + FOOT_OFFSET}px`,
-    '--face': b.x >= a.x ? 1 : -1,
-    '--dur': `${Math.max(3, (walkSeconds * 2) / 0.76)}s`,
-  } as CSSProperties
+  const p = local(member.key)
   return (
-    <div className={`base-member is-carrying${state}`} data-selectable style={style} {...events}>
-      <div className="base-member-body">
-        <ItemIcon item={items[member.carry.itemId]} className="base-member-load" />
-        {img}
-      </div>
+    <div
+      className={`base-member${state}`}
+      data-key={member.key}
+      data-selectable
+      style={{ transform: `translate(${p.x}px, ${p.y + FOOT_OFFSET}px)` }}
+      {...events}
+    >
+      <div className="base-member-body">{img}</div>
     </div>
   )
 }
@@ -221,7 +193,6 @@ interface Props {
 
 export interface MemberForecast {
   buildings: BuildingForecast[]
-  hoursLabel: string // {0}→{1}h
   wakesLabel: string // 動き出す
 }
 
@@ -232,7 +203,6 @@ function ForecastTag({ f, art, forecast }: { f: BuildingForecast; art: ArtKind; 
     <div className="base-forecast" style={{ left: x - MIN_X, top: y - MIN_Y + ART_TOP[art] - STOCK_GAP }}>
       {f.wakes && <span className="is-warm">{forecast.wakesLabel}</span>}
       {f.speed !== undefined && <span className="is-speed">+{Math.round(f.speed * 100)}%</span>}
-      {f.hours && <span className="is-carry">{fill(forecast.hoursLabel, ...f.hours)}</span>}
     </div>
   )
 }

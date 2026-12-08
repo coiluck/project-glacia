@@ -203,3 +203,39 @@
   color: #fff;
   text-shadow: calc(3px * var(--scale)) calc(3px * var(--scale)) calc(5px * var(--scale)) rgba(255, 255, 255, 0.8);
 }
+.top-menu-buttons a.has-badge {
+  overflow: visible;
+}
+.top-menu-buttons a.has-badge .top-menu-button-icon {
+  clip-path: inset(0 calc(12px * var(--scale)) calc(20px * var(--scale)) 0);
+}
+.top-menu-button-badge {
+  position: absolute;
+  top: calc(-28px * var(--scale));
+  right: calc(14px * var(--scale));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(60px * var(--scale));
+  height: calc(60px * var(--scale));
+  background: rgba(18, 89, 136, 0.9);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.top-menu-button-badge::before {
+  content: '';
+  position: absolute;
+  inset: calc(11px * var(--scale));
+  border: 1px solid rgba(255, 183, 0, 0.8);
+  transform: rotate(45deg);
+}
+.top-menu-button-badge::after {
+  content: '';
+  width: calc(22px * var(--scale));
+  height: calc(22px * var(--scale));
+  background: rgba(255, 167, 4, 0.95);
+  mask-image: url('/project-glacia/images/top/menu/notice.svg');
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
