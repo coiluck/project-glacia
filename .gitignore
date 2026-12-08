@@ -36,3 +36,9 @@ public/images/**/*.png
 
 # tools
 tools/*.avif
+
+# 第三者の素材
+public/images/*
+!public/images/character/
+!public/images/enemy/
+src/styles/fonts/
